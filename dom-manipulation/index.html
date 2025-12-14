@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Quote Generator</title>
+  </head>
+  <body>
+    <h1>Dynamic Quote Generator</h1>
+    <div id="quoteDisplay"></div>
+    <br />
+    <button onclick="allFeatchData()" id="newQuote">Show New Quote</button>
+    <br /><br />
+    <div>
+      <input
+        id="newQuoteText"
+        style="width: 400px"
+        type="text"
+        placeholder="Enter a new quote"
+      />
+      <br />
+      <br />
+      <input
+        id="newQuoteCategory"
+        style="width: 200px"
+        type="text"
+        placeholder="Enter quote category"
+      />
+      <br />
+      <br />
+      <button onclick="addQuote()">Add Quote</button>
+
+      <button onclick="removeAllQuotes()">Remove All Quotes</button>
+    </div>
+    <br /><br />
+
+    <button onclick="exportQuotes()">Export Quotes (JSON)</button>
+
+    <br /><br />
+
+    <input
+      type="file"
+      id="importFile"
+      accept=".json"
+      onchange="importFromJsonFile(event)"
+    />
+
+    <!-- pervious quouts displayed in here -->
+    <div id="list-of-quote"></div>
+    <br /><br />
+
+    <label for="categoryFilter">Filter by category:</label>
+    <select id="categoryFilter" onchange="filterQuotes()">
+      <option value="all">All Categories</option>
+    </select>
+    <div id="syncStatus" style="margin-top: 10px; color: green"></div>
+
+    <button onclick="syncQuotes()">Manual Sync</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
